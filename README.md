@@ -4,6 +4,18 @@ Prévoir la consommation française du lendemain heure par heure, comparer honn�
 
 **État :** volet 1 (prévision J+1), volet 2 (simulation des prix, prix ENTSO-E depuis le 12/11/2026) et industrialisation (MLflow, API, Docker, tests) terminés. La prévision en direct dans l'API reste à faire.
 
+## En bref
+
+| Ce qui est mesuré | Résultat (test : 12 mois en walk-forward mensuel) |
+|---|---|
+| Meilleur modèle appris | Combinaison régression + LightGBM + LSTM : **1,96 % de MAPE** (LSTM seul : 2,09 %) |
+| Prévision J-1 publiée par RTE | 2,49 % de MAPE |
+| Prévision RTE recalée sur son biais de la veille | **1,68 %**, toujours la meilleure : l'analyse de ce biais est détaillée plus bas |
+| Simulation des prix day-ahead (ENTSO-E) | 1 000 trajectoires par mois, Ornstein-Uhlenbeck avec sauts, évaluée par CRPS et couverture |
+| Industrialisation | MLflow, API FastAPI, Docker, tests sur GitHub Actions |
+
+Pas de fuite d'information : la température utilisée est celle prévue la veille, et chaque mois de test n'utilise que les données connues avant lui.
+
 ## Installation
 
 ```bash
